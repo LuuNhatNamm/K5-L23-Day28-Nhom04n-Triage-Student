@@ -1,0 +1,52 @@
+[
+  {
+    "ep": "01-yaw-L1121-0",
+    "root_cause": "LBL",
+    "evidence": "Yaw lệch >90° ở cả 5/5 frame của track. Nhãn xoay ổn định (nhảy yaw 2,2°), IoU 0,82, kích thước nhãn và dự đoán khớp nhau (4,34 so với 4,43 m), nên là lật hướng 180°. 203 điểm ở 28,6 m nên không phải SNS. v1 cũng lỗi."
+  },
+  {
+    "ep": "01-id-P20122-26",
+    "root_cause": "MDL",
+    "evidence": "Một frame, 78 điểm ở 35,9 m. Track dự đoán dài 19 frame, ổn định, score 0,99, bám sang một track nhãn khác. v1 không lỗi."
+  },
+  {
+    "ep": "04-yaw-L1282-21",
+    "root_cause": "LBL",
+    "evidence": "Nhãn nhảy yaw 160,8° trong cửa sổ 4 frame, kích thước nhãn ổn định (nhảy 0,1), IoU 0,71. Cụm điểm 14–19 điểm ở 36,6 m. v1 không lỗi."
+  },
+  {
+    "ep": "04-id-L1226-16",
+    "root_cause": "MDL",
+    "evidence": "Một frame, 66 điểm ở 42,6 m. Vật gần như đứng yên (0,08 m/s) nhưng ID dự đoán đổi. v1 không lỗi."
+  },
+  {
+    "ep": "02-size-L1133-3",
+    "root_cause": "MDL",
+    "evidence": "Lỗi cả 10/10 frame. Hộp nhãn dài 10,75 m, dự đoán dài 6,72 m (tỉ lệ 1,60), cùng rộng 2,86 m và cao 3,25 m. 460 điểm ở 39,6 m nên không thiếu điểm. v1 không lỗi."
+  },
+  {
+    "ep": "05-id-L1490-40",
+    "root_cause": "MDL",
+    "evidence": "Một frame, 505 điểm ở 23,1 m, IoU 0,90, vật chạy nhanh (13,3 m/s). Track nhãn chỉ 2 frame. v1 cũng lỗi, nên lỗi có ở cả hai bản."
+  },
+  {
+    "ep": "05-size-L1305-23",
+    "root_cause": "LBL",
+    "evidence": "Hộp nhãn lớn hơn dự đoán đồng đều ở cả ba chiều (6,06×2,67×2,47 so với 4,51×1,97×1,88, tỉ lệ khoảng 1,31–1,36). Kích thước dự đoán hợp với một xe con, còn nhãn nhảy diện tích 6,94 m². v1 cũng lỗi."
+  },
+  {
+    "ep": "01-cls-L1350-40",
+    "root_cause": "LBL",
+    "evidence": "Hai frame lỗi (40 và 43). Nhãn class 1, dự đoán class 2 ổn định ở cả hai bản, kích thước 4,39×2,01×1,99 gần như bằng dự đoán (IoU 0,83), 94 điểm ở 42,2 m. v1 cũng lỗi."
+  },
+  {
+    "ep": "02-id-L1313-46",
+    "root_cause": "MDL",
+    "evidence": "Một frame, v2 đổi ID. Chỉ 21 điểm ở 40,6 m, nhưng v1 không lỗi trên cùng số điểm, nên điểm thưa không phải nguyên nhân chính. Đây là Class 5, đúng class mà v2 mất 210 TP ở T3."
+  },
+  {
+    "ep": "01-id-P20223-40",
+    "root_cause": "LBL",
+    "evidence": "Track dự đoán ổn định (score 0,93, 72 điểm trung vị) nhưng bị ghép sang hai track nhãn khác nhau ở frame 40. v1 cũng lỗi."
+  }
+]
