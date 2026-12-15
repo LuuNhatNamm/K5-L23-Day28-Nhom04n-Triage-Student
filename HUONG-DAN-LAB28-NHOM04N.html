@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 28 · Hướng dẫn thực hành nhóm 04n</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5ef;
+      --surface: #fff;
+      --ink: #192b2a;
+      --muted: #47605c;
+      --line: #ccd8d2;
+      --green: #0b5a49;
+      --pale: #e8f3ed;
+      --amber: #7a390b;
+      --cream: #fff0d7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 "Segoe UI", system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.2; }
+    h1 { max-width: 21ch; font-size: clamp(2.1rem, 5vw, 3.65rem); letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+    h3 { font-size: 1.14rem; }
+    p, ul, ol { margin-block: .65rem; }
+    ul, ol { padding-inline-start: 1.35rem; }
+    li + li { margin-block-start: .35rem; }
+    a { color: var(--green); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: .15em; }
+    :focus-visible { outline: 3px solid #287cbd; outline-offset: 3px; }
+    code { font-family: Consolas, "Liberation Mono", monospace; font-size: .9em; }
+    .wrap { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      top: .5rem;
+      left: .5rem;
+      padding: .55rem .8rem;
+      background: var(--surface);
+      transform: translateY(-180%);
+    }
+    .skip:focus { transform: none; }
+    .hero { background: #102f2b; color: #f4fbf7; padding-block: clamp(2.4rem, 6vw, 5.2rem) 2rem; }
+    .kicker { margin: 0 0 .8rem; color: #a8e2cc; font-weight: 650; }
+    .summary { max-width: 68ch; color: #e0eee8; margin-block: 1rem 1.5rem; }
+    .deadlines { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .65rem; max-width: 43rem; }
+    .deadlines a {
+      display: block;
+      padding: .65rem .85rem;
+      border: 1px solid #82aa9a;
+      border-radius: .45rem;
+      color: inherit;
+      background: #1a423a;
+    }
+    nav { background: var(--surface); border-bottom: 1px solid var(--line); }
+    nav ul, .role-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; padding: .5rem 0; list-style: none; }
+    nav li, .role-links li { margin: 0; }
+    nav a, .role-links a { display: inline-block; padding: .35rem 0; font-weight: 650; }
+    main > section { margin-block: 2.4rem; }
+    section, article, footer { scroll-margin-top: 1rem; }
+    [id]:target { outline: 2px solid var(--green); outline-offset: .3rem; border-radius: .2rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: .85rem; }
+    .card, .stage { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; padding: clamp(.9rem, 2.5vw, 1.5rem); }
+    .stage { margin-block: .9rem; }
+    .stage.hard { border-inline-start: .32rem solid #ad5718; }
+    .meta { font-size: .92rem; color: var(--muted); margin-block: .35rem .8rem; }
+    .checkpoint { background: var(--pale); border-radius: .3rem; padding: .65rem .8rem; margin-block: .85rem 0; }
+    .note { border-inline-start: .24rem solid #c57933; background: var(--cream); color: var(--amber); padding: .6rem .85rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .45rem; margin-block: .8rem; }
+    table { width: 100%; background: var(--surface); border-collapse: separate; border-spacing: 0; }
+    .wide table { min-width: 36rem; }
+    th, td { padding: .5rem .65rem; vertical-align: top; text-align: start; border-block-end: 1px solid var(--line); }
+    thead th { background: var(--pale); color: #103d33; }
+    tbody th { background: var(--surface); }
+    .wide tbody th { position: sticky; inset-inline-start: 0; min-width: 6.25rem; }
+    tbody tr:last-child > * { border-block-end: 0; }
+    caption { padding: .55rem .65rem; text-align: start; color: var(--muted); font-weight: 650; }
+    pre { overflow-x: auto; background: #17342e; color: #f4fbf8; border-radius: .35rem; padding: .8rem; line-height: 1.55; tab-size: 4; }
+    details { border-block-start: 1px solid var(--line); padding-block: .65rem .2rem; margin-block: .85rem 0; }
+    summary { color: var(--green); cursor: pointer; font-weight: 700; }
+    footer { padding-block: 1.35rem 2rem; background: var(--pale); border-top: 1px solid var(--line); }
+    @media print {
+      body, .hero, nav, footer, pre { background: #fff; color: #000; }
+      .hero { padding-block: .6rem; }
+      .kicker, .summary, .meta { color: #111; }
+      .wrap { width: 100%; }
+      .deadlines a { background: #fff; }
+      .stage { break-inside: auto; }
+      .card, .checkpoint, tr, pre { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+      pre { white-space: pre-wrap; }
+      .table-wrap { overflow: visible; }
+      .wide table { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+  <header class="hero" id="dau-trang">
+    <div class="wrap">
+      <p class="kicker">Lab 28 · Nhóm 04n · 180 phút</p>
+      <h1>Đánh giá mô hình 3D và phân loại lỗi</h1>
+      <p class="summary">Chạy lại chỉ số của v1 và v2, tìm lát dữ liệu suy giảm, phân loại 40 episode, sửa nhãn theo LiDAR và chốt quyết định Release, Hold hoặc Rework.</p>
+      <div class="deadlines">
+        <a href="#t5"><strong>Phút 110</strong> · Nộp sửa nhãn một lần</a>
+        <a href="#t6"><strong>Phút 135</strong> · Nộp hồ sơ cuối</a>
+      </div>
+    </div>
+  </header>
+  <nav aria-label="Mục lục">
+    <ul class="wrap">
+      <li><a href="#phan-cong">Phân công</a></li>
+      <li><a href="#checkpoint">Checkpoint</a></li>
+      <li><a href="#t1">Các bước T1–T7</a></li>
+      <li><a href="#ho-so">Hồ sơ nộp</a></li>
+      <li><a href="#nguon">Tài liệu gốc</a></li>
+    </ul>
+  </nav>
+  <main class="wrap" id="noi-dung">
+    <section id="phan-cong" aria-labelledby="phan-cong-title">
+      <h2 id="phan-cong-title">Phần việc của từng thành viên</h2>
+      <p>Phân công đề xuất theo vai P1–P5 của lab. Bốn người đều xử lý 10 episode và phản biện ít nhất 5 episode của người khác.</p>
+      <ul class="role-links" aria-label="Đến phần việc cá nhân">
+        <li><a href="#nam">Nam</a></li><li><a href="#duc">Đức</a></li>
+        <li><a href="#thuy">Thủy</a></li><li><a href="#quang">Quang</a></li>
+      </ul>
+      <div class="cards">
+        <article class="card" id="nam">
+          <h3>Lưu Nhật Nam</h3>
+          <p class="meta">2A202603243 · Trưởng nhóm · P3 Sửa nhãn kiêm P5 Điều phối</p>
+          <ol>
+            <li><a href="#t1">T1</a> · Xác nhận repo và quyền của coach, ghi mã nhóm và phân công vào <code>TEAM.md</code>, giữ giờ cho cả đội.</li>
+            <li><a href="#t4">T4</a> · Phân loại mẫu #01–10. Phản biện mẫu #11–15 của Đức. Khi thấy LBL có căn cứ, ghi lại phép đo để dùng ở T5.</li>
+            <li><a href="#t5">T5</a> · Chọn và kiểm các thao tác sửa, gửi Quang căn cứ theo số dòng, chốt <code>fixes.csv</code> và push <code>fixes-d28</code> ở phút 110.</li>
+            <li><a href="#t6">T6–T7</a> · Kiểm hồ sơ và quyền đọc, push <code>nop-d28</code> và nhánh nộp ở phút 135. Khi trình bày, giải thích căn cứ LiDAR và điều kiện của quyết định.</li>
+          </ol>
+          <p class="checkpoint"><strong>Bàn giao</strong> · <code>TEAM.md</code>, <code>fixes.csv</code>, căn cứ sửa nhãn, hai tag và báo cáo cá nhân.</p>
+        </article>
+        <article class="card" id="duc">
+          <h3>Lê Hoàng Đức</h3>
+          <p class="meta">2A202603334 · P1 Trưởng đánh giá</p>
+          <ol>
+            <li><a href="#t2">T2</a> · Chạy v1 và v2 trên 5 sequence, đối chiếu thẻ công bố, ghi tử số/mẫu số và thử đổi từng tham số để giải thích sai khác.</li>
+            <li><a href="#t3">T3</a> · Tính recall theo lát và phân tích gần khoảng đứt. Gửi Thủy các lát và vùng thời gian cần chú ý. Gửi Quang bảng gộp, lát nổi bật và tử/mẫu theo class.</li>
+            <li><a href="#t4">T4</a> · Phân loại mẫu #11–20, phản biện mẫu #21–25 của Thủy. Khi cần, so v1/v2 trên đúng nhãn và frame.</li>
+            <li><a href="#t6">T5–T7</a> · Hỗ trợ Nam đối chiếu hình học/đơn vị. Tính và kiểm recall có trọng số cùng Quang. Trình bày phương pháp, số tái lập và lát quan trọng.</li>
+          </ol>
+          <p class="checkpoint"><strong>Bàn giao</strong> · <code>metrics_repro.md</code>, <code>slices.md</code>, bảng tính theo class và báo cáo cá nhân.</p>
+        </article>
+        <article class="card" id="thuy">
+          <h3>Trần Hữu Thủy</h3>
+          <p class="meta">2A202604042 · P2 Trưởng phân loại</p>
+          <ol>
+            <li><a href="#t1">T1–T3</a> · Kiểm giao diện tải được dữ liệu, thống nhất cách ghi bằng chứng và nhận giả thuyết theo lát từ Đức.</li>
+            <li><a href="#t4">T4</a> · Khóa danh sách theo mã nhóm, phân loại mẫu #21–30, phản biện mẫu #31–35 của Quang. Nhập các phần, xử lý xung đột và gửi hai tệp ở phút 90.</li>
+            <li><a href="#t5">T5</a> · Chuyển Nam các ca LBL đã xác minh và hỗ trợ kiểm lại ID đối với thao tác tách/gộp.</li>
+            <li><a href="#t6">T6–T7</a> · Gửi Quang số episode theo bốn mã, các ca còn không chắc và ví dụ đã tổng hợp. Trình bày cách chọn mã và giới hạn của mẫu v2.</li>
+          </ol>
+          <p class="checkpoint"><strong>Bàn giao</strong> · <code>triage.json</code>, <code>sample40.json</code>, thống kê nguyên nhân và báo cáo cá nhân.</p>
+        </article>
+        <article class="card" id="quang">
+          <h3>Nguyễn Mạnh Quang</h3>
+          <p class="meta">2A202603241 · P4 Trưởng báo cáo</p>
+          <ol>
+            <li><a href="#t1">T1–T3</a> · Mở mẫu báo cáo nhóm, dựng trước khung 5 slide và điền số tái lập, lát nổi bật khi Đức bàn giao.</li>
+            <li><a href="#t4">T4</a> · Phân loại mẫu #31–40 và phản biện mẫu #01–05 của Nam. Chuyển phần triage cho Thủy rồi lấy số tổng hợp cho báo cáo.</li>
+            <li><a href="#t5">T5</a> · Nhận căn cứ các dòng sửa từ Nam, chuẩn bị phần giải thích sửa nhãn và đánh dấu kết quả coach đang chờ nếu cần.</li>
+            <li><a href="#t6">T6–T7</a> · Ghép số liệu, ưu tiên và quyết định. Xuất <code>present.pdf</code>, gom báo cáo cá nhân để Nam nộp, mở và kết phần trình bày.</li>
+          </ol>
+          <p class="checkpoint"><strong>Bàn giao</strong> · <code>group_report.md</code>, <code>decision.md</code>, <code>present.pdf</code> và báo cáo cá nhân.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="checkpoint" aria-labelledby="checkpoint-title">
+      <h2 id="checkpoint-title">Checkpoint và bàn giao</h2>
+      <p>Phút tính từ lúc bắt đầu thực hành. Nam giữ mốc nộp, người dẫn chặng chịu trách nhiệm tự kiểm đầu ra.</p>
+      <div class="table-wrap wide" tabindex="0" role="region" aria-labelledby="lich-cap">
+        <table>
+          <caption id="lich-cap">Lịch 180 phút</caption>
+          <thead><tr><th scope="col">Chặng</th><th scope="col">Thời gian</th><th scope="col">Người dẫn</th><th scope="col">Điều kiện qua checkpoint</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#t1">T1 · Mở bài</a></th><td>0–10</td><td>Nam</td><td><code>TEAM.md</code> đủ vai và mã nhóm. Kiểm máy in “Sẵn sàng.”</td></tr>
+            <tr><th scope="row"><a href="#t2">T2 · Tái lập</a></th><td>10–30</td><td>Đức</td><td><code>metrics_repro.md</code> có hai bản, 5 sequence và số gộp, tử/mẫu và giải thích sai khác.</td></tr>
+            <tr><th scope="row"><a href="#t3">T3 · Cắt lát</a></th><td>30–45</td><td>Đức</td><td><code>slices.md</code> có ít nhất 4 lát với a/b, kèm phân tích thời gian và khoảng đứt.</td></tr>
+            <tr><th scope="row"><a href="#t4">T4 · Triage</a></th><td>45–90</td><td>Thủy và cả nhóm</td><td>40/40 đã gán, 40/40 có số. Mẫu khớp CLI. Gửi <code>triage.json</code> và <code>sample40.json</code> qua kênh coach chỉ định.</td></tr>
+            <tr><th scope="row"><a href="#t5">T5 · Sửa nhãn</a></th><td>90–<strong>110</strong></td><td>Nam</td><td><code>fixes.csv</code> ≤ 30 thao tác hợp lệ, có căn cứ LiDAR. Push tag <code>fixes-d28</code> một lần ở phút 110.</td></tr>
+            <tr><th scope="row"><a href="#t6">T6 · Chốt bài</a></th><td>110–<strong>135</strong></td><td>Quang + Nam</td><td>Báo cáo nhóm, 4 báo cáo cá nhân, <code>decision.md</code>, PDF 5 slide. Push tag <code>nop-d28</code> và nhánh nộp.</td></tr>
+            <tr><th scope="row"><a href="#t7">T7 · Trình bày</a></th><td>135–175</td><td>Cả nhóm</td><td>Trình bày 6 phút và chất vấn 2 phút nếu lớp có 5 nhóm.</td></tr>
+            <tr><th scope="row"><a href="#exit">T7 · Exit ticket</a></th><td>175–180</td><td>Từng người</td><td>Mỗi thành viên gửi đủ 3 câu qua kênh coach thông báo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">Cách làm từng chặng</h2>
+      <article class="stage" id="t1">
+        <h3>T1 · Khởi động và khóa mã nhóm</h3>
+        <p class="meta">0–10 phút · Nam điều phối, cả nhóm kiểm môi trường</p>
+        <ol>
+          <li>Nam xác nhận với Key Coach phương án repo, owner, quyền thành viên và quyền đọc của coach. Nếu lớp dùng template private, tạo repo theo Bước 0 rồi cả đội clone URL repo nhóm.</li>
+          <li>Dùng Python 3.10 trở lên. Giải nén gói coach phát sao cho <code>student_pack/</code> nằm ở gốc repo, cạnh <code>error_triage.html</code> và <code>evalkit/</code>. Chạy từ gốc repo.</li>
+        </ol>
+        <pre tabindex="0"><code>python -m pip install -r requirements.txt
+python check_setup.py
+python -m evalkit --metrics sequence_01</code></pre>
+        <ol start="3">
+          <li>Nếu máy Windows dùng được <code>py -3.11</code>, có thể thay <code>python</code> bằng lệnh đó ở mọi bước. Khi web báo thiếu dữ liệu, kiểm đường dẫn <code>student_pack/triage_data.js</code> và tải lại. Khi bộ kiểm báo tệp ngoài danh sách phát, dừng và báo coach.</li>
+          <li>Nam ghi họ tên, MSSV, vai và mã nhóm vào <code>TEAM.md</code>. Mã đề xuất là <code>NHOM04N</code>; nếu lớp đã cấp mã, dùng mã đó. Mã hợp lệ có 2–24 ký tự gồm chữ in hoa không dấu, số, dấu <code>-</code> hoặc <code>_</code>. Cả nhóm giữ cùng một mã đến lúc nộp.</li>
+          <li>Mở <a href="error_triage.html"><code>error_triage.html</code></a> bằng trình duyệt. Xem thẻ 1 để đọc số công bố và thẻ 2 để làm quen bản đồ nhiệt một sequence.</li>
+        </ol>
+        <p class="checkpoint"><strong>Phút 10</strong> · <code>TEAM.md</code> sẵn sàng, <code>check_setup.py</code> in “Sẵn sàng.”, CLI đọc được <code>sequence_01</code>.</p>
+      </article>
+
+      <article class="stage" id="t2">
+        <h3>T2 · Tái lập số liệu v1 và v2</h3>
+        <p class="meta">10–30 phút · Đức giữ <code>ket-qua/metrics_repro.md</code></p>
+        <ol>
+          <li>Sao chép <a href="templates/metrics_repro.md">mẫu tái lập</a> vào <code>ket-qua/</code>. Chạy hai bản với cùng giao thức BEV IoU ≥ 0,3, khớp 1–1 tham lam theo IoU trên từng frame và bỏ qua class khi ghép.</li>
+        </ol>
+        <pre tabindex="0"><code>python -m evalkit --metrics all --v1
+python -m evalkit --metrics all</code></pre>
+        <ol start="2">
+          <li>Chép 5 dòng sequence và dòng <strong>GỘP</strong> của mỗi bản. Với recall ghi TP/GT, với precision ghi TP/Pred. Tính chỉ số gộp bằng cách cộng TP và mẫu số trên 5 sequence rồi chia. IDSW và Frag dùng số đếm.</li>
+          <li>Ghi IDSW theo lần pred ID đổi giữa hai lần khớp của cùng track nhãn. Frag cộng số đoạn các dòng nhãn liên tiếp được khớp trừ một trên mỗi track đã từng khớp.</li>
+          <li>So với số công bố trong thẻ 1. Đề ghi recall <strong>83,4% → 79,8%</strong>, precision <strong>96,8% → 95,9%</strong>, IDSW <strong>49 → 94</strong> và Frag <strong>207 → 225</strong>. Điền số team đo, chênh lệch và giả thuyết về giao thức. Thử đổi mỗi lần một yếu tố và ghi rõ phần chênh còn chưa giải thích.</li>
+        </ol>
+        <pre tabindex="0"><code>python -m evalkit --metrics all --v1 --iou 0.5
+python -m evalkit --metrics all --iou 0.5
+python -m evalkit --metrics all --v1 --consecutive-idsw
+python -m evalkit --metrics all --consecutive-idsw</code></pre>
+        <p class="checkpoint"><strong>Phút 30</strong> · Có số team đo riêng cho v1/v2, đủ theo sequence và gộp. Đức bàn giao cho Quang bảng gộp và giao thức đã dùng.</p>
+      </article>
+
+      <article class="stage" id="t3">
+        <h3>T3 · Cắt lát và đọc lỗi theo thời gian</h3>
+        <p class="meta">30–45 phút · Đức giữ <code>ket-qua/slices.md</code></p>
+        <ol>
+          <li>Dùng <a href="templates/slices.md">mẫu cắt lát</a>. Chạy trên cùng tập hộp nhãn cho v1 và v2. Đếm hộp trong lát làm mẫu số, hộp trong lát có <code>lab_match &gt;= 0</code> làm tử số. Ghi dạng <code>71,2% (412/579)</code>, đánh dấu mẫu số dưới 30 và ghi <code>0/0</code> nếu lát rỗng.</li>
+          <li>Phủ bốn trục của đề. Dải khoảng cách BEV có thể chia <code>&lt; 10 m</code>, <code>10–&lt; 25 m</code>, <code>≥ 25 m</code>. Tách class 1–5. Với số điểm dùng <code>src=label</code> trong <code>support.csv</code>, ghép theo sequence, frame, ID nhãn, rồi chia <code>&lt; 8</code> và <code>≥ 8</code> điểm. Theo thời gian, chia đầu 0–19, giữa 20–39, cuối 40–59 và so vùng cách gap ≤ 1 frame với vùng còn lại. Các ngưỡng này là cách chia đề xuất, ghi định nghĩa nếu nhóm dùng ngưỡng khác.</li>
+          <li>Dùng thẻ 2 để khoanh vùng có nhiều track cùng lỗi. Đếm số track lỗi theo frame quanh các gap trong <code>ego.json</code> và so với frame ngoài vùng gap của cùng sequence. Ghi lát giảm nhiều nhất, lát thấp ở cả hai bản, cỡ mẫu và điều cần kiểm ở T4.</li>
+        </ol>
+        <details>
+          <summary>Mã mẫu tính tử số và mẫu số trên 5 sequence</summary>
+          <p>Tạo thư mục <code>local/</code> đã được Git bỏ qua. Lưu đoạn sau thành <code>local/slices_d28.py</code> và chạy <code>python -m local.slices_d28</code> từ gốc repo. Dùng các dòng class 1–5 để tính recall có trọng số ở T6.</p>
+          <pre tabindex="0"><code>from collections import defaultdict
+
+import numpy as np
+from evalkit import SEQS, load_seq, match_all
+
+for v1 in (True, False):
+    totals = defaultdict(lambda: [0, 0])
+    for name in SEQS:
+        seq = load_seq(name, v1=v1)
+        labels = seq["labels"]
+        frame = labels["frame"]
+        distance = np.hypot(labels["box"][:, 0], labels["box"][:, 1])
+        matched = match_all(seq, iou=0.3)["lab_match"] &gt;= 0
+        points = np.array([
+            seq["support"].get(("label", int(f), int(t)), (np.nan, np.nan))[0]
+            for f, t in zip(frame, labels["id"])
+        ])
+        gap_frames = [g + d for g in seq["gaps"] for d in (-1, 0, 1)]
+        near_gap = np.isin(frame, gap_frames)
+        slices = {
+            "Dưới 10 m": distance &lt; 10,
+            "10 đến dưới 25 m": (distance &gt;= 10) &amp; (distance &lt; 25),
+            "Từ 25 m": distance &gt;= 25,
+            "Dưới 8 điểm": points &lt; 8,
+            "Từ 8 điểm": points &gt;= 8,
+            "Thiếu số điểm": np.isnan(points),
+            "Frame 0–19": frame &lt; 20,
+            "Frame 20–39": (frame &gt;= 20) &amp; (frame &lt; 40),
+            "Frame 40–59": frame &gt;= 40,
+            "Cách gap tối đa 1 frame": near_gap,
+            "Ngoài vùng gap": ~near_gap,
+        }
+        slices.update({f"Class {c}": labels["cls"] == c for c in range(1, 6)})
+        for key, mask in slices.items():
+            totals[key][0] += int((matched &amp; mask).sum())
+            totals[key][1] += int(mask.sum())
+
+    print("v1" if v1 else "v2")
+    for key, (a, b) in totals.items():
+        rate = f"{a / b:.1%}" if b else "lát rỗng"
+        print(f"{key}: {rate} ({a}/{b})")</code></pre>
+        </details>
+        <p class="checkpoint"><strong>Phút 45</strong> · Đức chuyển Thủy lát/vùng thời gian cần xem và chuyển Quang số theo lát, số theo class, mẫu số và giới hạn.</p>
+      </article>
+
+      <article class="stage" id="t4">
+        <h3>T4 · Phân loại 40 episode và phản biện chéo</h3>
+        <p class="meta">45–90 phút · Thủy hợp nhất · Cả 4 người cùng phân loại</p>
+        <p>Một episode gồm các frame lỗi cùng phía, cùng track và cùng loại. Hai frame lỗi được nối nếu giữa chúng trống tối đa 2 frame. Sáu loại sự kiện gồm <code>miss</code> (hộp nhãn thiếu dự đoán khớp), <code>fp</code> (hộp dự đoán thiếu nhãn khớp), <code>id</code> (cùng một track ở một phía ghép với ID khác theo thời gian), <code>cls</code> (lệch lớp), <code>yaw</code> (lệch hướng &gt; 90°) và <code>size</code> (tỉ lệ một chiều kích thước ngoài khoảng 1/1,3 đến 1,3). Mã nguyên nhân do bằng chứng của từng episode quyết định.</p>
+        <ol>
+          <li><strong>45–50 · Khóa mẫu.</strong> Thủy dùng mã <code>TEAM.md</code> trên web và CLI. Thay <code>MA_NHOM</code> bằng mã đã thống nhất. Giữ mặc định v2 và IoU 0,3 khi lấy mẫu.</li>
+        </ol>
+        <pre tabindex="0"><code>python -m evalkit --sample MA_NHOM</code></pre>
+        <p>Ở thẻ 3, bấm <strong>Lấy mẫu 40 episode</strong> sau khi nhập mã nhóm, rồi xuất bản mẫu từ giao diện. So mã nhóm, v2, IoU và 40 ID theo thứ tự với <code>ket-qua/sample40.json</code> do CLI ghi. Mẫu ưu tiên tối đa 24 episode <code>id/cls/yaw/size</code>, kế đến <code>miss/fp</code> có ít nhất 3 frame lỗi, rồi lấy bù nếu cần.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mau-cap">
+          <table>
+            <caption id="mau-cap">Số thứ tự trên danh sách mẫu chung</caption>
+            <thead><tr><th scope="col">Thành viên</th><th scope="col">Phân loại</th><th scope="col">Phản biện tối thiểu</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nam</th><td>#01–10</td><td>#11–15 của Đức</td></tr>
+              <tr><th scope="row">Đức</th><td>#11–20</td><td>#21–25 của Thủy</td></tr>
+              <tr><th scope="row">Thủy</th><td>#21–30</td><td>#31–35 của Quang</td></tr>
+              <tr><th scope="row">Quang</th><td>#31–40</td><td>#01–05 của Nam</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol start="2">
+          <li><strong>50–72 · Điều tra.</strong> Mở từng dòng của mình, kéo frame trước → trong → sau. So cụm điểm BEV, hộp nhãn, hộp v2 và đồ thị điểm LiDAR. Ghi các số có giá trị phân biệt như trung vị/tối thiểu số điểm, khoảng cách, nhảy yaw/size, score, tốc độ đã bù ego hoặc số track cùng lỗi gần gap. Kiểm lại v1 ở đúng sequence, cùng frame và cùng hộp nhãn nếu cần.</li>
+          <li><strong>72–82 · Phản biện.</strong> Xem ít nhất 5 episode theo bảng, đối chiếu mã với bằng chứng, ghi số đo còn thiếu và gửi phản hồi cho người phụ trách episode. Người phụ trách thống nhất nội dung cuối và xuất phần <code>triage.json</code> của mình. Khi được hỏi vì chưa đủ 40 mục trên máy cá nhân, xác nhận xuất phần rồi gửi Thủy qua kênh nội bộ được duyệt.</li>
+          <li><strong>82–90 · Hợp nhất.</strong> Thủy sao lưu bản đang có, nhập từng phần ở thẻ 3. Giao diện giữ nội dung hiện có khi xung đột và báo mục trùng. Thủy đối chiếu mã episode, trao đổi với người ghi, sửa dòng tranh chấp trên bản nhóm, rồi xuất hai tệp cuối. Có thể nhập sớm phần đã chốt để giảm việc sát mốc.</li>
+        </ol>
+        <div class="table-wrap wide" tabindex="0" role="region" aria-labelledby="cause-cap">
+          <table>
+            <caption id="cause-cap">Đặt giả thuyết và chọn phép kiểm</caption>
+            <thead><tr><th scope="col">Mã</th><th scope="col">Dấu hiệu để điều tra</th><th scope="col">Cách kiểm thêm</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LBL · Nhãn</th><td>Hộp nhảy kích thước/hướng, class sai hoặc track nhãn đứt trên cụm điểm ổn định.</td><td>Đo yaw, kích thước hoặc độ liên tục của vật qua frame lân cận. Xem LiDAR trước khi đề xuất sửa.</td></tr>
+              <tr><th scope="row">MDL · Mô hình</th><td>Vật gần, nhãn ổn định, nhiều điểm nhưng v2 bỏ sót, nhầm class hoặc đổi ID.</td><td>So trạng thái khớp v1/v2 tại cùng hộp và frame. Kiểm có gap hoặc nhiều track lỗi đồng thời hay không.</td></tr>
+              <tr><th scope="row">SNS · Cảm biến</th><td>Điểm thưa dần khi vật đi xa, bị che hoặc mất một vùng LiDAR.</td><td>Đo số điểm và khoảng cách trước/trong/sau, so với track lân cận hoặc cùng vùng quan sát.</td></tr>
+              <tr><th scope="row">PRC · Quy trình</th><td>Nhiều track lỗi cùng lúc gần gap hoặc có dấu hiệu lệch frame.</td><td>Đếm số track lỗi quanh gap, so với ngoài gap của cùng sequence. Kiểm thứ tự frame và xem v1 có cùng hiện tượng.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Cách viết bằng chứng và lệnh đối chiếu</summary>
+          <p>Có thể dùng nút <strong>Chèn số liệu</strong>, rồi diễn giải theo mạch số đo → dấu hiệu → mã → phép kiểm còn thiếu. Khi có hai giả thuyết, chọn một mã tạm và ghi cả giả thuyết cạnh tranh vào <code>evidence</code>.</p>
+          <p><strong>Ví dụ giả lập</strong> · “MDL tạm. Hộp nhãn có trung vị 42 điểm, ở 12 m, yaw ổn định qua 3 frame bị miss. Cần so v1 trên cùng 3 frame và đếm track lỗi quanh gap để phân biệt với PRC.”</p>
+          <p>Ví dụ dưới đây dùng sequence 01. Đổi sang sequence của episode cần kiểm.</p>
+          <pre tabindex="0"><code>python -m evalkit --episodes sequence_01
+python -m evalkit --episodes sequence_01 --v1</code></pre>
+        </details>
+        <p class="checkpoint"><strong>Phút 90</strong> · Kiểm 40 ID duy nhất nằm đúng mẫu, “Đã gán 40/40”, “có số 40/40”, mã thuộc LBL/MDL/SNS/PRC. Lưu hai tệp vào <code>ket-qua/</code>, gửi qua kênh coach thông báo. Bàn Nam các ca LBL có căn cứ và bàn Quang số lượng từng mã.</p>
+      </article>
+
+      <article class="stage hard" id="t5">
+        <h3>T5 · Sửa nhãn dựa trên LiDAR</h3>
+        <p class="meta">90–110 phút · Nam giữ <code>ket-qua/fixes.csv</code></p>
+        <ol>
+          <li><strong>90–95.</strong> Nam và Thủy xếp ưu tiên ca LBL đã có bằng chứng. Đối chiếu cụm điểm, tính nhất quán theo thời gian và track nhãn đúng phía. Các trường hợp chưa đủ căn cứ được giữ trong danh sách cần kiểm thêm.</li>
+          <li><strong>95–104.</strong> Nam nhập thẻ 4. Ghi số đo, lý do chọn thao tác và phạm vi ảnh hưởng. Với thay đổi cả track, xem nhiều frame đại diện. Thủy kiểm ID, Đức giúp kiểm đơn vị, Quang ghi căn cứ theo số thứ tự dòng cho báo cáo.</li>
+          <li><strong>104–110.</strong> Soát từ trên xuống, xử lý hết dòng báo lỗi. Sau một dòng xóa, tách hoặc gộp, kiểm ID và frame của những dòng sau. Kiểm ID mới mà bảng hiển thị khi tách. Xuất một bản hợp lệ để Nam nộp.</li>
+        </ol>
+        <div class="table-wrap wide" tabindex="0" role="region" aria-labelledby="fix-cap">
+          <table>
+            <caption id="fix-cap">Tham số thao tác trong thẻ 4</caption>
+            <thead><tr><th scope="col">Thao tác</th><th scope="col">Điền sau <code>seq</code> và <code>track</code></th><th scope="col">Điểm cần kiểm</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>delete_label</code></th><td><code>a1</code> frame từ, <code>a2</code> frame đến</td><td>Kiểm đúng đoạn nhãn thừa và frame đầu/cuối.</td></tr>
+              <tr><th scope="row"><code>set_size</code></th><td><code>a1</code> dài, <code>a2</code> rộng, <code>a3</code> cao, đều tính bằng m</td><td>Kiểm kích thước mới ở nhiều frame vì áp dụng cho track.</td></tr>
+              <tr><th scope="row"><code>set_yaw</code></th><td><code>a1</code> frame, <code>a2</code> yaw tính bằng radian</td><td>Chọn frame có hộp nhãn và kiểm hướng so với frame lân cận.</td></tr>
+              <tr><th scope="row"><code>set_class</code></th><td><code>a1</code> class 1–5</td><td>Đối chiếu định nghĩa class và căn cứ cho cả track.</td></tr>
+              <tr><th scope="row"><code>merge</code></th><td><code>track</code> là ID giữ, <code>a1</code> là ID gộp vào</td><td>Cùng vật, cùng sequence và hai track không chung frame.</td></tr>
+              <tr><th scope="row"><code>split</code></th><td><code>a1</code> frame bắt đầu nhánh sau</td><td>Track có hộp trước và từ điểm tách trở đi. Kiểm ID nhánh sau.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">LiDAR là căn cứ sửa. Ô “Căn cứ” chỉ lưu trên trình duyệt. CSV xuất đúng cột <code>op,seq,track,a1,a2,a3,a4</code>. Đưa lý do có số đo theo thứ tự thao tác vào báo cáo nhóm, theo quy định dùng số tổng hợp.</p>
+        <details open>
+          <summary>Nộp một lần ở phút 110</summary>
+          <p>Nam làm trên nhánh nộp đã xác nhận, kiểm quyền coach trước mốc. So danh sách staged và commit chứa đúng bản <code>fixes.csv</code> đã duyệt, rồi tạo và push tag.</p>
+          <pre tabindex="0"><code>git status --short
+git add -- ket-qua/fixes.csv
+git diff --cached --name-only
+git commit -m "Nop fixes Lab 28"
+git tag fixes-d28
+git push origin fixes-d28</code></pre>
+          <p>Mở tag trên GitHub và kiểm tệp tại commit coach sẽ chấm. Ghi điểm trước/sau và phần chất lượng nhãn khôi phục vào báo cáo khi coach trả số tổng hợp.</p>
+        </details>
+        <p class="checkpoint"><strong>Phút 110</strong> · Tối đa 30 thao tác, 0 dòng báo lỗi, coach đọc được tag <code>fixes-d28</code>.</p>
+      </article>
+
+      <article class="stage hard" id="t6">
+        <h3>T6 · Hoàn thiện báo cáo, quyết định và slide</h3>
+        <p class="meta">110–135 phút · Quang tổng hợp · Nam nộp · Từng người hoàn tất báo cáo cá nhân</p>
+        <ol>
+          <li><strong>110–120.</strong> Quang hoàn thiện <a href="report/team/group_report.md">báo cáo nhóm một trang</a>. Ghi recall gộp v1/v2 có tử/mẫu, độ chênh theo điểm phần trăm, MDL/LBL/SNS/PRC dạng số episode trên 40, ít nhất ba phát hiện có nguyên nhân, số đo, việc cần làm và độ ưu tiên. Thêm căn cứ sửa nhãn do Nam bàn giao.</li>
+          <li><strong>Kiểm giới hạn suy luận.</strong> Mẫu ưu tiên một số loại lỗi của v2. Nếu mới có cơ cấu mã trên 40 episode, ghi giới hạn ở mức mô tả mẫu. Muốn quy phần chênh recall cho từng nguyên nhân, phải so cùng hộp nhãn, cùng frame giữa hai bản, giải thích cách xử lý mẫu ưu tiên và ghi giả định còn lại.</li>
+          <li><strong>Áp dụng recall có trọng số.</strong> Quang và Đức chốt trọng số dương từng class và lý do. Dùng cùng bộ trọng số và giao thức khớp cho v1/v2. Tính <code>Σ(w_class × TP_class) / Σ(w_class × GT_class)</code>; ghi hai tổng, so chênh lệch có trọng số với recall thường, báo riêng số IDSW. Ví dụ giả lập, nhóm trọng số 1 khớp 8/10 và nhóm trọng số 2 khớp 3/5 thì kết quả là <code>(8×1 + 3×2) / (10×1 + 5×2) = 14/20 = 70%</code>.</li>
+          <li><strong>120–128.</strong> Quang điền <a href="templates/decision.md">mẫu quyết định</a> cho mô hình v2 và các sequence nhãn nhóm đánh giá. Mỗi dòng có căn cứ bằng số, điều kiện hoặc bước tiếp theo. <strong>Release</strong> khi đủ điều kiện dùng tiếp, <strong>Hold</strong> khi còn phép đo cần làm, <strong>Rework</strong> khi đã xác nhận lỗi và chỉ rõ phần phải làm lại cùng người hoặc đội xử lý.</li>
+          <li><strong>128–133.</strong> Xuất 5 slide thành <code>ket-qua/present.pdf</code>. Kiểm lần lượt giả thuyết và phương pháp → số tái lập → các lát → kết quả triage có bằng chứng → quyết định và điều kiện. Mỗi người gửi Quang báo cáo cá nhân đã điền đóng góp, một kết quả đã kiểm, cách kiểm và một điều học được.</li>
+          <li><strong>133–135.</strong> Nam kiểm danh sách <a href="#ho-so">hồ sơ</a> và staging. Tạo tag trên cùng nhánh dùng nộp T5 sau khi commit hồ sơ cuối.</li>
+        </ol>
+        <pre tabindex="0"><code>git status --short
+git add -- TEAM.md ket-qua/metrics_repro.md ket-qua/slices.md ket-qua/triage.json ket-qua/sample40.json ket-qua/decision.md ket-qua/present.pdf
+git add -- report/team/group_report.md report/team/2A202603243_LuuNhatNam.md report/team/2A202603334_LeHoangDuc.md report/team/2A202604042_TranHuuThuy.md report/team/2A202603241_NguyenManhQuang.md
+git diff --cached --name-only
+git commit -m "Nop ho so Lab 28"
+git tag nop-d28
+git push origin nop-d28
+git push origin HEAD</code></pre>
+        <p class="checkpoint"><strong>Phút 135</strong> · Mở tag <code>nop-d28</code> trên GitHub, kiểm đủ T1–T6, PDF mở được và coach đọc được repo. Kiểm cả <code>fixes.csv</code> đã có trong lịch sử nhánh từ mốc 110.</p>
+      </article>
+
+      <article class="stage" id="t7">
+        <h3>T7 · Trình bày, chất vấn và exit ticket</h3>
+        <p class="meta">135–180 phút · Cả nhóm</p>
+        <p>Trong 6 phút trình bày đề xuất, Quang mở bài trong 45 giây, Đức trình bày phương pháp và hai slide số liệu trong 2 phút, Thủy nói về triage trong 1 phút 30 giây, Nam giải thích căn cứ sửa và Quang chốt quyết định trong 1 phút 45 giây còn lại. Với 5 nhóm, mỗi nhóm có thêm 2 phút chất vấn. Khi hỏi nhóm khác, trích ít nhất một con số của bài họ. Khi trả lời, ghi rõ phần nhóm chưa kiểm nếu có.</p>
+        <h3 id="exit">Exit ticket cá nhân · Phút 175–180</h3>
+        <ol>
+          <li>Nêu một phép đo phân biệt lỗi nhãn với lỗi mô hình khi cả hai tạo ra <code>miss</code>, giải thích vì sao.</li>
+          <li>Giải thích vì sao dùng episode. Lấy ví dụ làm kết luận khác đi khi đếm theo frame so với theo episode.</li>
+          <li>Nêu một kết luận của nhóm còn chưa chắc và phép đo tiếp theo để kiểm.</li>
+        </ol>
+        <p>Mỗi người gửi <a href="templates/exit_ticket.md">exit ticket</a> theo kênh coach. Mỗi người cũng đăng nhập LMS bằng tài khoản của mình và nộp URL repo nhóm đúng mục, hạn GMT+7 do Key Coach xác nhận.</p>
+      </article>
+    </section>
+
+    <section id="ho-so" aria-labelledby="ho-so-title">
+      <h2 id="ho-so-title">Danh sách hồ sơ nộp</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="file-cap">
+        <table>
+          <caption id="file-cap">Đường dẫn tính từ thư mục gốc repo</caption>
+          <thead><tr><th scope="col">Người giữ</th><th scope="col">Tệp</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Nam</th><td><code>TEAM.md</code><br><code>ket-qua/fixes.csv</code></td></tr>
+            <tr><th scope="row">Đức</th><td><code>ket-qua/metrics_repro.md</code><br><code>ket-qua/slices.md</code></td></tr>
+            <tr><th scope="row">Thủy</th><td><code>ket-qua/triage.json</code><br><code>ket-qua/sample40.json</code></td></tr>
+            <tr><th scope="row">Quang</th><td><code>report/team/group_report.md</code><br><code>ket-qua/decision.md</code><br><code>ket-qua/present.pdf</code></td></tr>
+            <tr><th scope="row">Từng người</th><td><code>report/team/2A202603243_LuuNhatNam.md</code><br><code>report/team/2A202603334_LeHoangDuc.md</code><br><code>report/team/2A202604042_TranHuuThuy.md</code><br><code>report/team/2A202603241_NguyenManhQuang.md</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Sao chép <a href="templates/individual_report.md">mẫu báo cáo cá nhân</a> sang bốn tên ở trên. Kiểm danh sách stage theo <a href="SUBMISSION.md">SUBMISSION.md</a>. Giữ tài liệu hướng dẫn này ngoài hồ sơ nộp của lab.</p>
+      <p class="note">Giữ <code>student_pack/</code>, nhãn gốc và bản xuất tạm ngoài Git. Chỉ gửi hồ sơ theo episode hoặc track qua repo hoặc kênh nội bộ được lớp duyệt. Đề cấm chụp BEV và bản đồ nhiệt trên dữ liệu VinFast. Nếu cần minh họa, mở công cụ trực tiếp trong buổi trình bày. Báo cáo và slide dùng số tổng hợp. Chỉ dùng AI trên số tổng hợp khi coach cho phép và ghi cách kiểm lại gợi ý.</p>
+      <details>
+        <summary>Điểm cộng CVAT nếu nhóm có thời gian</summary>
+        <p>Phần A (+4) ghi ít nhất 5 tính năng vào <code>ket-qua/cvat_features.md</code>, mỗi mục gắn vấn đề cụ thể có số, hành vi mong muốn, ưu tiên và cách đo trước/sau. Phần B (+6) triển khai ít nhất một tính năng trong <code>src/tinh-nang/</code>, hướng dẫn chạy tối đa 5 dòng, ghi một số đo hiệu quả, thêm slide thứ 6 và demo trực tiếp tối đa 2 phút trong thời lượng trình bày. Xem <a href="templates/cvat_features.md">mẫu phần nâng cao</a>.</p>
+      </details>
+    </section>
+  </main>
+  <footer id="nguon">
+    <div class="wrap">
+      <h2>Tài liệu gốc trong repo</h2>
+      <ul>
+        <li><a href="docs/lab-day28.html">Đề Lab 28 đầy đủ</a> · Nhiệm vụ, giao thức và hình minh họa PandaSet</li>
+        <li><a href="CHECKPOINTS.md">Checkpoint</a> · <a href="TEAM.md">Vai trò</a> · <a href="SUBMISSION.md">Nộp bài</a></li>
+        <li><a href="RUBRIC.md">Rubric</a> · <a href="RULES.md">Quy định dữ liệu</a> · <a href="README.md">README và sơ đồ repo</a></li>
+      </ul>
+      <a href="#dau-trang">Về đầu trang</a>
+    </div>
+  </footer>
+</body>
+</html>
