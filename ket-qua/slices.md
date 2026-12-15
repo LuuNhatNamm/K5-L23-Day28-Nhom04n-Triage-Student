@@ -62,3 +62,5 @@ Khớp ghép không xét class, nên hộp Class 5 bị tính là miss khi v2 kh
 - sequence_01 không có gap nhưng có số track lỗi mỗi frame cao nhất (5,4 → 7,9) và tăng nhiều nhất (+152 track-frame). Lỗi tăng của v2 không gắn với khoảng đứt.
 - Ngoại lệ: sequence_03, vùng gap có số track lỗi gấp khoảng 2 lần ngoài gap ở cả hai bản (13,5 so với 6,6 ở v1; 15,2 so với 8,1 ở v2). Vì v1 cũng lỗi đúng vùng này, đó có thể là vấn đề của dữ liệu hoặc quy trình chứ không riêng v2. Hạn chế: chỉ 6 frame (2 gap), không đủ để kết luận.
 - Cần kiểm ở T4: các episode sequence_03 có cột `gap` = "có" (`python -m evalkit --episodes sequence_03`), so v1 và v2 trên cùng hộp nhãn và frame, rồi đo số track lỗi quanh frame 5 và 21.
+- Ngoại lệ: sequence_03, vùng gap có số track lỗi gấp khoảng 2 lần ngoài gap ở cả hai bản (13,5 so với 6,6 ở v1; 15,2 so với 8,1 ở v2). Vì v1 cũng lỗi đúng vùng này, đó có thể là vấn đề của dữ liệu hoặc quy trình chứ không riêng v2. Hạn chế: chỉ 6 frame (2 gap), không đủ để kết luận.
+
