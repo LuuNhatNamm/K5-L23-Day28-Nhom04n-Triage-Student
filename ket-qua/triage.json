@@ -1,0 +1,202 @@
+[
+  {
+    "ep": "05-id-P20265-27",
+    "root_cause": "MDL",
+    "evidence": "Hai track nhãn cùng tồn tại trong 3 frame liên tiếp, với trung vị 276 điểm LiDAR và IoU BEV trung bình 0,917. Đối chiếu cùng 6 hộp cho thấy v1 duy trì ID ổn định, trong khi v2 phát sinh 2 lần đổi ID đồng thời dù hình học dự đoán giữa hai phiên bản giống nhau. Độ dịch chuyển trung bình theo ID v2 tăng từ 1,10 m lên 2,40 m mỗi bước so với quỹ đạo nhãn. Episode gần khoảng đứt nhưng không đi qua khoảng đứt. Nghiêng về lỗi liên kết ID của tracker v2 (MDL)."
+  },
+  {
+    "ep": "01-id-L1379-50",
+    "root_cause": "SNS",
+    "evidence": "Cả hai bản đổi ID sau 4 frame mất khớp, trung vị 6 điểm/nhãn. Kiểm tra che khuất để loại trừ lỗi tracker."
+  },
+  {
+    "ep": "02-size-L1140-4",
+    "root_cause": "MDL",
+    "evidence": "Ở 9/9 lần khớp, v2 dự đoán chiều dài ngắn hơn v1 trên 30%. V1 không có lỗi kích thước."
+  },
+  {
+    "ep": "05-id-L1447-33",
+    "root_cause": "PRC",
+    "evidence": "Ghép theo IoU gây 2 lần đổi ID. Khi yêu cầu cùng lớp, vẫn khớp đủ 4 hộp và hết đổi ID."
+  },
+  {
+    "ep": "04-id-L1246-23",
+    "root_cause": "MDL",
+    "evidence": "V1 giữ 1 ID qua 7 lần khớp. V2 bỏ sót thêm 3 frame dù mỗi hộp có ít nhất 8 điểm, rồi đổi ID."
+  },
+  {
+    "ep": "04-id-P20225-39",
+    "root_cause": "MDL",
+    "evidence": "Trong 12 cặp khớp, hình học hai bản giống nhau. V2 đổi ID 2 lần, v1 giữ đúng 2 track riêng."
+  },
+  {
+    "ep": "02-cls-L1291-30",
+    "root_cause": "MDL",
+    "evidence": "V2 sai lớp cả 7/7 frame dù hộp trùng với v1. V1 khớp lớp nhãn cả 7 frame."
+  },
+  {
+    "ep": "03-size-L1272-21",
+    "root_cause": "MDL",
+    "evidence": "Chỉ 1 lần khớp, v2 dự đoán chiều dài ngắn hơn v1 trên 30%. Cần kiểm tra thêm ảnh hưởng của khoảng đứt."
+  },
+  {
+    "ep": "02-id-P20021-6",
+    "root_cause": "MDL",
+    "evidence": "Trên 13 cặp khớp quanh lỗi, v2 hoán đổi 2 ID dù vị trí và kích thước hộp giống v1. V1 không đổi ID."
+  },
+  {
+    "ep": "05-size-L1415-29",
+    "root_cause": "MDL",
+    "evidence": "Track chỉ có 1 frame sát khoảng đứt. V1 khớp kích thước, v2 rút ngắn chiều dài hơn 30%. Cần kiểm tra biên hộp."
+  },
+  {
+    "ep": "01-yaw-L1121-0",
+    "root_cause": "LBL",
+    "evidence": "Cả hai bản lệch nhãn gần 180° suốt 5 frame. Sau bù ego, hướng di chuyển lệch nhãn 179° nhưng chỉ lệch dự đoán 1°. yaw 5 frame (f0–f4) trên track nhãn 1121 dài 5 frame; điểm LiDAR trong hộp trung vị 203, nhỏ nhất 68; cách xe 28.61 m; không sát khoảng đứt; tốc độ 4.937 m/s; score 0.952; IoU 0.819; ID bên kia 20005; nhảy l×w nhãn 1.88 m²; nhảy hướng nhãn 2.2°; lwh nhãn 4.34×1.84×1.49; lwh dự đoán 4.43×1.85×1.49; class nhãn 1 / dự đoán 1; 21 episode khác cùng khoảng frame."
+  },
+  {
+    "ep": "01-id-P20122-26",
+    "root_cause": "MDL",
+    "evidence": "Hai track có 13 cặp khớp quanh lỗi, trung vị 79 điểm/nhãn. V1 giữ ID, v2 đổi ID 2 lần dù hộp giống nhau."
+  },
+  {
+    "ep": "04-yaw-L1282-21",
+    "root_cause": "MDL",
+    "evidence": "V2 lệch hướng gần 180° ở 3/4 frame, v1 đúng hướng cả 4. Kích thước hộp hai bản trùng nhau tại 3 frame lỗi."
+  },
+  {
+    "ep": "04-id-L1226-16",
+    "root_cause": "MDL",
+    "evidence": "Trong 12 lần khớp của 2 track quanh lỗi, chỉ v2 đổi ID 2 lần. Hình học hộp hai bản trùng nhau."
+  },
+  {
+    "ep": "02-size-L1133-3",
+    "root_cause": "MDL",
+    "evidence": "V2 dự đoán chiều dài ngắn hơn v1 trên 30% suốt 10/10 frame. V1 khớp kích thước nhãn cả 10 frame."
+  },
+  {
+    "ep": "05-id-L1490-40",
+    "root_cause": "PRC",
+    "evidence": "Cả 2 frame đều có nhiều nhãn đủ IoU để ghép. Thêm điều kiện cùng lớp vẫn khớp 2/2 và số lần đổi ID giảm từ 1 về 0."
+  },
+  {
+    "ep": "05-size-L1305-23",
+    "root_cause": "LBL",
+    "evidence": "Ở 3/6 frame, nhãn lớn hơn cả hai dự đoán khoảng 32–35% theo từng chiều. Kiểm tra biên LiDAR để loại trừ lỗi chung của mô hình."
+  },
+  {
+    "ep": "01-cls-L1350-40",
+    "root_cause": "PRC",
+    "evidence": "Có 2/5 lần lệch lớp. Cả 5 frame đều có nhãn khác đủ IoU, tâm gần nhất cách khoảng 0,1 m. Kiểm tra ghép nhầm và nhãn trùng."
+  },
+  {
+    "ep": "02-id-L1313-46",
+    "root_cause": "MDL",
+    "evidence": "V1 giữ 1 ID qua 10 lần khớp. V2 chỉ khớp 5 lần và dùng 2 ID, dù 5 hộp bị bỏ thêm đều có ít nhất 8 điểm."
+  },
+  {
+    "ep": "01-id-P20223-40",
+    "root_cause": "PRC",
+    "evidence": "Ghép theo IoU làm track đổi nhãn 4 lần. Khi ghép cùng lớp, vẫn khớp đủ 9 frame và số lần đổi giảm về 0."
+  },
+  {
+    "ep": "05-size-L1420-32",
+    "root_cause": "LBL",
+    "evidence": "Ở 4 lần lệch kích thước, nhãn lớn hơn cả hai bản khoảng 32–36% mỗi chiều. Cần đo lại biên LiDAR để loại trừ lỗi mô hình."
+  },
+  {
+    "ep": "01-cls-L1355-40",
+    "root_cause": "MDL",
+    "evidence": "V2 sai lớp 19/19 lần khớp, v1 đúng cả 19. Hình học hộp ở hai bản trùng nhau."
+  },
+  {
+    "ep": "05-id-L1147-9",
+    "root_cause": "MDL",
+    "evidence": "V1 dùng 1 ID qua 10 lần khớp, v2 dùng 2 ID qua 8 lần. Hai hộp v2 bỏ thêm đều có ít nhất 8 điểm."
+  },
+  {
+    "ep": "03-size-L1251-21",
+    "root_cause": "MDL",
+    "evidence": "Track dài 1 frame. V2 rút ngắn chiều dài trên 30% so với v1, v1 khớp nhãn. Cần kiểm tra ảnh hưởng của khoảng đứt."
+  },
+  {
+    "ep": "01-miss-L1369-42",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót cả 13 frame, v1 chỉ bỏ 2. Vật cách xe khoảng 13,7 m, trung vị 37 điểm LiDAR."
+  },
+  {
+    "ep": "05-miss-L1555-45",
+    "root_cause": "SNS",
+    "evidence": "Cả hai bản bỏ sót 3/3 frame ở khoảng 54,5 m. Có 24/27 hộp khác cùng vùng góc cũng mất hết điểm."
+  },
+  {
+    "ep": "04-miss-L1249-19",
+    "root_cause": "SNS",
+    "evidence": "Cả hai bản bỏ sót 3 frame có 0 điểm. Cùng vùng góc, 35/35 hộp khác cũng mất điểm, phía đối diện là 0/79."
+  },
+  {
+    "ep": "01-miss-L1364-41",
+    "root_cause": "SNS",
+    "evidence": "Cả 5 frame bị bỏ sót đều có 0 điểm. Cùng vùng góc, 19/19 hộp khác cũng mất điểm, phía đối diện là 0/132."
+  },
+  {
+    "ep": "01-miss-L1292-26",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ cả 5 frame dù có trung vị 40 điểm ở khoảng 23 m. V1 khớp được 4/5 frame."
+  },
+  {
+    "ep": "04-fp-P20155-21",
+    "root_cause": "LBL",
+    "evidence": "Hai bản cùng có 5 dự đoán liên tiếp thiếu nhãn khớp, trung vị 78 điểm/hộp. Kiểm tra cụm điểm qua các frame để loại trừ dự đoán dư."
+  },
+  {
+    "ep": "04-miss-L1248-20",
+    "root_cause": "SNS",
+    "evidence": "Hai bản cùng bỏ 4 frame, trong đó 3 frame có 0 điểm. Có 44/58 hộp khác cùng vùng góc cũng mất hết điểm."
+  },
+  {
+    "ep": "05-miss-L1527-44",
+    "root_cause": "SNS",
+    "evidence": "Cả 4 frame bị bỏ sót đều có 0 điểm ở khoảng 45,7 m. Cùng vùng góc có 18/25 hộp khác cũng mất điểm."
+  },
+  {
+    "ep": "03-fp-P20159-22",
+    "root_cause": "PRC",
+    "evidence": "Sau khoảng đứt, ghép với nhãn lùi 1 frame giúp track khớp từ 0 lên 2/3 lần. Tổng cặp khớp trong đoạn tăng từ 4 lên 52."
+  },
+  {
+    "ep": "03-miss-L1329-38",
+    "root_cause": "SNS",
+    "evidence": "Hai bản cùng bỏ 12 frame có 0 điểm. Trong cùng vùng góc, 88/88 hộp khác mất điểm, phía đối diện là 0/63."
+  },
+  {
+    "ep": "03-miss-L1126-5",
+    "root_cause": "MDL",
+    "evidence": "V1 khớp 3/3 frame, v2 bỏ cả 3 dù trung vị 25 điểm. Gần khoảng đứt, cần kiểm tra lỗi đồng loạt để loại trừ PRC."
+  },
+  {
+    "ep": "03-fp-P20160-22",
+    "root_cause": "PRC",
+    "evidence": "Track có trung vị 62 điểm nhưng không khớp cả 3 frame. Ghép với nhãn lùi 1 frame khôi phục 2/3 lần khớp."
+  },
+  {
+    "ep": "01-miss-L1394-47",
+    "root_cause": "SNS",
+    "evidence": "Cả 8 frame bị bỏ sót đều có 0 điểm. Cùng vùng góc, 22/22 hộp khác mất điểm, phía đối diện chỉ 6/240."
+  },
+  {
+    "ep": "03-fp-P20125-22",
+    "root_cause": "PRC",
+    "evidence": "Ghép với nhãn lùi 1 frame giúp track khớp từ 0 lên 4/5 lần. Tổng cặp khớp trong đoạn tăng từ 6 lên 78."
+  },
+  {
+    "ep": "03-miss-L1336-39",
+    "root_cause": "SNS",
+    "evidence": "Cả hai bản bỏ 12 frame có 0 điểm dù chỉ cách khoảng 18,9 m. Cùng vùng góc, 95/97 hộp khác cũng mất điểm."
+  },
+  {
+    "ep": "01-miss-L1103-0",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ 6/8 frame, v1 chỉ bỏ 2/8. Cả 4 hộp v2 bỏ thêm đều có ít nhất 8 điểm LiDAR."
+  }
+]
