@@ -1,0 +1,52 @@
+[
+  {
+    "ep": "05-size-L1420-32",
+    "root_cause": "LBL",
+    "evidence": "Ở 4 lần lệch kích thước, nhãn lớn hơn cả hai bản khoảng 32–36% mỗi chiều. Cần đo lại biên LiDAR để loại trừ lỗi mô hình."
+  },
+  {
+    "ep": "01-cls-L1355-40",
+    "root_cause": "MDL",
+    "evidence": "V2 sai lớp 19/19 lần khớp, v1 đúng cả 19. Hình học hộp ở hai bản trùng nhau."
+  },
+  {
+    "ep": "05-id-L1147-9",
+    "root_cause": "MDL",
+    "evidence": "V1 dùng 1 ID qua 10 lần khớp, v2 dùng 2 ID qua 8 lần. Hai hộp v2 bỏ thêm đều có ít nhất 8 điểm."
+  },
+  {
+    "ep": "03-size-L1251-21",
+    "root_cause": "MDL",
+    "evidence": "Track dài 1 frame. V2 rút ngắn chiều dài trên 30% so với v1, v1 khớp nhãn. Cần kiểm tra ảnh hưởng của khoảng đứt."
+  },
+  {
+    "ep": "01-miss-L1369-42",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót cả 13 frame, v1 chỉ bỏ 2. Vật cách xe khoảng 13,7 m, trung vị 37 điểm LiDAR."
+  },
+  {
+    "ep": "05-miss-L1555-45",
+    "root_cause": "SNS",
+    "evidence": "Cả hai bản bỏ sót 3/3 frame ở khoảng 54,5 m. Có 24/27 hộp khác cùng vùng góc cũng mất hết điểm."
+  },
+  {
+    "ep": "04-miss-L1249-19",
+    "root_cause": "SNS",
+    "evidence": "Cả hai bản bỏ sót 3 frame có 0 điểm. Cùng vùng góc, 35/35 hộp khác cũng mất điểm, phía đối diện là 0/79."
+  },
+  {
+    "ep": "01-miss-L1364-41",
+    "root_cause": "SNS",
+    "evidence": "Cả 5 frame bị bỏ sót đều có 0 điểm. Cùng vùng góc, 19/19 hộp khác cũng mất điểm, phía đối diện là 0/132."
+  },
+  {
+    "ep": "01-miss-L1292-26",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ cả 5 frame dù có trung vị 40 điểm ở khoảng 23 m. V1 khớp được 4/5 frame."
+  },
+  {
+    "ep": "04-fp-P20155-21",
+    "root_cause": "LBL",
+    "evidence": "Hai bản cùng có 5 dự đoán liên tiếp thiếu nhãn khớp, trung vị 78 điểm/hộp. Kiểm tra cụm điểm qua các frame để loại trừ dự đoán dư."
+  }
+]
