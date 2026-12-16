@@ -161,8 +161,8 @@
   },
   {
     "ep": "03-fp-P20159-22",
-    "root_cause": "PRC",
-    "evidence": "Sau khoảng đứt, ghép với nhãn lùi 1 frame giúp track khớp từ 0 lên 2/3 lần. Tổng cặp khớp trong đoạn tăng từ 4 lên 52."
+    "root_cause": "LBL",
+    "evidence": "Với IoU BEV ≥ 0,3, cả 3/3 frame v2 dư hộp đều có dự đoán v1 cùng vị trí. Không hộp nào trong 3 hộp v2 chồng lên nhãn đã ghép ở ngưỡng này. Có 2/3 frame lỗi ngoài vùng đứt, nên PRC chưa giải thích được toàn bộ lỗi. Nghi thiếu nhãn (LBL). Cần kiểm tra chuyển động của cụm điểm LiDAR để loại trừ khả năng cả hai mô hình cùng nhận nhầm nền."
   },
   {
     "ep": "03-miss-L1329-38",

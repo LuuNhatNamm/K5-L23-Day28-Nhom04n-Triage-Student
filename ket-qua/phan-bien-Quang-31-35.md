@@ -2,12 +2,12 @@
 
 NHOM04N · T4 · Chỉ dùng trong kênh nội bộ được lớp duyệt.
 
-Đã khớp 5/5 mục với bản nhóm. Giữ nguyên mã gốc trong khi chờ Quang xác nhận. Các số liệu dưới đây được tính lại bằng evalkit, chưa xác minh trực quan trên BEV.
+Sau phản biện, Quang xác nhận đổi #33 từ PRC sang LBL. Bốn mẫu còn lại giữ nguyên mã. Các trích dẫn bên dưới ghi lại nhận định ban đầu của Quang để đối chiếu với số liệu tính lại bằng evalkit.
 
 ## Kết quả rà soát
 
 - Có căn cứ giữ MDL tạm — 1/5
-- PRC có tín hiệu, cần kiểm tra thêm — 1/5
+- Đổi từ PRC sang LBL sau phản biện — 1/5
 - Có căn cứ giữ SNS tạm — 3/5
 
 ## #31 · miss · Có căn cứ giữ SNS tạm
@@ -38,7 +38,9 @@ NHOM04N · T4 · Chỉ dùng trong kênh nội bộ được lớp duyệt.
 
 **Góp ý cho Quang** — Điểm thưa ở đa số frame lỗi và v1 cũng thường bỏ sót. Điều này làm yếu giả thuyết lỗi riêng ở v2. Quang bổ sung tỷ lệ dưới 8 điểm và tỷ lệ v1 khớp. Kiểm tra cụm điểm có lệch hẳn khỏi hộp nhãn hay không để phân biệt với LBL.
 
-## #33 · fp · PRC có tín hiệu, cần kiểm tra thêm
+## #33 · fp · Quang xác nhận giữ LBL sau phản biện
+
+**Kết luận sau phản biện.** Hai phiên bản cùng có dự đoán ở vị trí này trong 3/3 frame lỗi, với 2/3 frame ngoài vùng đứt. Nhóm xếp mẫu vào LBL do nghi thiếu nhãn. Cần kiểm tra thêm cụm điểm trên BEV trước khi đề xuất sửa nhãn. Phần dưới ghi lại căn cứ và góp ý ở thời điểm mẫu còn được gán PRC.
 
 **Bản Quang · PRC**
 
