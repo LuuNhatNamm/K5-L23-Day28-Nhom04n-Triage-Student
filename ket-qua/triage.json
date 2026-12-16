@@ -52,52 +52,52 @@
   {
     "ep": "01-yaw-L1121-0",
     "root_cause": "LBL",
-    "evidence": "Cả hai bản lệch nhãn gần 180° suốt 5 frame. Sau bù ego, hướng di chuyển lệch nhãn 179° nhưng chỉ lệch dự đoán 1°. yaw 5 frame (f0–f4) trên track nhãn 1121 dài 5 frame; điểm LiDAR trong hộp trung vị 203, nhỏ nhất 68; cách xe 28.61 m; không sát khoảng đứt; tốc độ 4.937 m/s; score 0.952; IoU 0.819; ID bên kia 20005; nhảy l×w nhãn 1.88 m²; nhảy hướng nhãn 2.2°; lwh nhãn 4.34×1.84×1.49; lwh dự đoán 4.43×1.85×1.49; class nhãn 1 / dự đoán 1; 21 episode khác cùng khoảng frame."
+    "evidence": "Yaw lệch >90° ở cả 5/5 frame của track. Nhãn xoay ổn định (nhảy yaw 2,2°), IoU 0,82, kích thước nhãn và dự đoán khớp nhau (4,34 so với 4,43 m), nên là lật hướng 180°. 203 điểm ở 28,6 m nên không phải SNS. v1 cũng lỗi."
   },
   {
     "ep": "01-id-P20122-26",
     "root_cause": "MDL",
-    "evidence": "Hai track có 13 cặp khớp quanh lỗi, trung vị 79 điểm/nhãn. V1 giữ ID, v2 đổi ID 2 lần dù hộp giống nhau."
+    "evidence": "Một frame, 78 điểm ở 35,9 m. Track dự đoán dài 19 frame, ổn định, score 0,99, bám sang một track nhãn khác. v1 không lỗi."
   },
   {
     "ep": "04-yaw-L1282-21",
-    "root_cause": "MDL",
-    "evidence": "V2 lệch hướng gần 180° ở 3/4 frame, v1 đúng hướng cả 4. Kích thước hộp hai bản trùng nhau tại 3 frame lỗi."
+    "root_cause": "LBL",
+    "evidence": "Nhãn nhảy yaw 160,8° trong cửa sổ 4 frame, kích thước nhãn ổn định (nhảy 0,1), IoU 0,71. Cụm điểm 14–19 điểm ở 36,6 m. v1 không lỗi."
   },
   {
     "ep": "04-id-L1226-16",
     "root_cause": "MDL",
-    "evidence": "Trong 12 lần khớp của 2 track quanh lỗi, chỉ v2 đổi ID 2 lần. Hình học hộp hai bản trùng nhau."
+    "evidence": "Một frame, 66 điểm ở 42,6 m. Vật gần như đứng yên (0,08 m/s) nhưng ID dự đoán đổi. v1 không lỗi."
   },
   {
     "ep": "02-size-L1133-3",
     "root_cause": "MDL",
-    "evidence": "V2 dự đoán chiều dài ngắn hơn v1 trên 30% suốt 10/10 frame. V1 khớp kích thước nhãn cả 10 frame."
+    "evidence": "Lỗi cả 10/10 frame. Hộp nhãn dài 10,75 m, dự đoán dài 6,72 m (tỉ lệ 1,60), cùng rộng 2,86 m và cao 3,25 m. 460 điểm ở 39,6 m nên không thiếu điểm. v1 không lỗi."
   },
   {
     "ep": "05-id-L1490-40",
-    "root_cause": "PRC",
-    "evidence": "Cả 2 frame đều có nhiều nhãn đủ IoU để ghép. Thêm điều kiện cùng lớp vẫn khớp 2/2 và số lần đổi ID giảm từ 1 về 0."
+    "root_cause": "MDL",
+    "evidence": "Một frame, 505 điểm ở 23,1 m, IoU 0,90, vật chạy nhanh (13,3 m/s). Track nhãn chỉ 2 frame. v1 cũng lỗi, nên lỗi có ở cả hai bản."
   },
   {
     "ep": "05-size-L1305-23",
     "root_cause": "LBL",
-    "evidence": "Ở 3/6 frame, nhãn lớn hơn cả hai dự đoán khoảng 32–35% theo từng chiều. Kiểm tra biên LiDAR để loại trừ lỗi chung của mô hình."
+    "evidence": "Hộp nhãn lớn hơn dự đoán đồng đều ở cả ba chiều (6,06×2,67×2,47 so với 4,51×1,97×1,88, tỉ lệ khoảng 1,31–1,36). Kích thước dự đoán hợp với một xe con, còn nhãn nhảy diện tích 6,94 m². v1 cũng lỗi."
   },
   {
     "ep": "01-cls-L1350-40",
-    "root_cause": "PRC",
-    "evidence": "Có 2/5 lần lệch lớp. Cả 5 frame đều có nhãn khác đủ IoU, tâm gần nhất cách khoảng 0,1 m. Kiểm tra ghép nhầm và nhãn trùng."
+    "root_cause": "LBL",
+    "evidence": "Hai frame lỗi (40 và 43). Nhãn class 1, dự đoán class 2 ổn định ở cả hai bản, kích thước 4,39×2,01×1,99 gần như bằng dự đoán (IoU 0,83), 94 điểm ở 42,2 m. v1 cũng lỗi."
   },
   {
     "ep": "02-id-L1313-46",
     "root_cause": "MDL",
-    "evidence": "V1 giữ 1 ID qua 10 lần khớp. V2 chỉ khớp 5 lần và dùng 2 ID, dù 5 hộp bị bỏ thêm đều có ít nhất 8 điểm."
+    "evidence": "Một frame, v2 đổi ID. Chỉ 21 điểm ở 40,6 m, nhưng v1 không lỗi trên cùng số điểm, nên điểm thưa không phải nguyên nhân chính. Đây là Class 5, đúng class mà v2 mất 210 TP ở T3."
   },
   {
     "ep": "01-id-P20223-40",
-    "root_cause": "PRC",
-    "evidence": "Ghép theo IoU làm track đổi nhãn 4 lần. Khi ghép cùng lớp, vẫn khớp đủ 9 frame và số lần đổi giảm về 0."
+    "root_cause": "LBL",
+    "evidence": "Track dự đoán ổn định (score 0,93, 72 điểm trung vị) nhưng bị ghép sang hai track nhãn khác nhau ở frame 40. v1 cũng lỗi."
   },
   {
     "ep": "05-size-L1420-32",
@@ -161,8 +161,8 @@
   },
   {
     "ep": "03-fp-P20159-22",
-    "root_cause": "PRC",
-    "evidence": "Sau khoảng đứt, ghép với nhãn lùi 1 frame giúp track khớp từ 0 lên 2/3 lần. Tổng cặp khớp trong đoạn tăng từ 4 lên 52."
+    "root_cause": "LBL",
+    "evidence": "V1 và v2 cùng dư hộp ở cùng vị trí trong 3/3 frame, 2/3 nằm ngoài vùng gần gap. Nghi thiếu nhãn. Lùi nhãn 1 frame khớp 2/3 nên cần kiểm tra chuyển động cụm điểm để loại trừ lệch thời gian."
   },
   {
     "ep": "03-miss-L1329-38",
